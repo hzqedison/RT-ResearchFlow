@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../../store/appStore'
 import type { AIProgressUsage } from '../../store/appStore'
@@ -96,7 +97,7 @@ function CollapseIcon({ expanded }: { expanded: boolean }) {
 }
 
 export function AIAnalysisProgressPanel() {
-  const { aiProgress, setAiProgress } = useAppStore()
+  const { aiProgress, setAiProgress } = useAppStore(useShallow((s) => ({ aiProgress: s.aiProgress, setAiProgress: s.setAiProgress })))
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const previousProgressRef = useRef<typeof aiProgress>(null)
   const [isMinimized, setIsMinimized] = useState(false)

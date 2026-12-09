@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useState } from 'react'
 import { useAppStore } from '../../store/appStore'
 import type { ScanProgressRow } from '../../store/appStore'
@@ -17,7 +18,7 @@ const STATUS_STYLE: Record<ScanProgressRow['status'], string> = {
 }
 
 export function ScanProgressModal() {
-  const { scanProgressModal, closeScanProgressModal, isScanning } = useAppStore()
+  const { scanProgressModal, closeScanProgressModal, isScanning } = useAppStore(useShallow((s) => ({ scanProgressModal: s.scanProgressModal, closeScanProgressModal: s.closeScanProgressModal, isScanning: s.isScanning })))
   const { isOpen, rows } = scanProgressModal
 
   const [errorRow, setErrorRow] = useState<ScanProgressRow | null>(null)

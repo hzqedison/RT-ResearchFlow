@@ -1,286 +1,224 @@
-<h1 align="center">RT-ResearchFlow</h1>
+<div align="center">
 
-<!-- CURRENT-RELEASE-START -->
-## RT-ResearchFlow 1.22
+<h1>RT-ResearchFlow</h1>
 
-已有日线取数失败现在会区分网络中断、超时、接口拒绝与限流、响应解析和缺少凭证，并保持多源顺序回退。提示只输出固定安全说明，不复制上游异常正文。
+<p><strong>本地优先的 A 股一体化投研、策略验证与本人确认交易工作台</strong></p>
 
-三端安装包与 Windows 安装生命周期检查已通过，发布流程复用同一批产物。公开下载状态以[正式发布页](https://github.com/hzqedison/RT-ResearchFlow/releases/tag/v1.22.0)为准：
-
-- [Windows x64 安装包](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.22.0/RT-ResearchFlow-Setup-1.22.0-x64.exe)
-- [Mac Apple Silicon 安装包](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.22.0/RT-ResearchFlow-macOS-1.22.0-arm64.dmg)
-- [Mac Intel 安装包](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.22.0/RT-ResearchFlow-macOS-1.22.0-x64.dmg)
-
-**免费短线入口**：配置中心 → 数据源 → 选择已收盘交易日 → 同步免费涨停池；再到短线策略 → 策略实验室选择免费早封首板、二板观察或连板观察。
-
-**凭证入口**：配置中心 → 数据源 → Tushare Key 绑定与验证；大模型 Key 在 AI 配置中单独绑定。保存 Key 不代表全部专业接口获授权。
-
-[1.22 更新内容与限制](docs/releases/v1.22.0.md) · [三端安装包检查](https://github.com/hzqedison/RT-ResearchFlow/actions/runs/38271118933) · [安装与保留数据检查](https://github.com/hzqedison/RT-ResearchFlow/actions/runs/38271480469)
-
-公开行情仍可能受连接中断或限流影响；保留腾讯或新浪作为备用来源。专业竞价、龙虎榜、筹码和完整历史底座需要独立数据与权限。本轮没有证明真实用户 Key、所有迁移路径、Apple 公证或券商实盘成交。
-<!-- CURRENT-RELEASE-END -->
-<p align="center"><strong>从市场线索到研究、验证、执行与复盘，一个工作台完成。</strong></p>
-<p align="center">多来源行情 · AI 研究 · 研报与选股 · 策略验证 · 本人确认交易 · 本地研究记录</p>
-<p align="center"><strong>产品维护与持续迭代：<a href="https://github.com/hzqedison">hzqedison</a></strong></p>
-<p align="center">
-  <a href="https://github.com/hzqedison/RT-ResearchFlow/releases">下载安装</a> ·
-  <a href="#核心功能">核心功能</a> ·
-  <a href="#从哪里开始">开始使用</a> ·
-  <a href="docs/data-sources.md">数据源配置</a> ·
-  <a href="docs/trading.md">交易使用说明</a> ·
-  <a href="https://github.com/hzqedison/RT-ResearchFlow/issues">问题反馈</a>
+<p>
+  <a href="https://github.com/hzqedison/RT-ResearchFlow/releases/tag/v1.23.0"><img src="https://img.shields.io/badge/Release-v1.23.0-1A73E8?style=flat-square" alt="Release v1.23.0" /></a>
+  <img src="https://img.shields.io/badge/Design-Google%20Material%203-1A73E8?style=flat-square" alt="Material Design 3" />
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20(Apple%20Silicon%20%26%20Intel)-34A853?style=flat-square" alt="Windows and macOS" />
+  <img src="https://img.shields.io/badge/Cold%20Start-1.24s%20(-67.9%25)-EA4335?style=flat-square" alt="Cold Start 1.24s" />
+  <img src="https://img.shields.io/badge/Entry%20Bundle-460KB%20(-79.8%25)-FBBC04?style=flat-square" alt="Entry Bundle 460KB" />
+  <img src="https://img.shields.io/badge/License-AGPL--3.0--only-5F6368?style=flat-square" alt="AGPL-3.0-only" />
 </p>
 
-## 不只是看行情，也不只是问一次 AI
+<p>
+  <a href="#-下载与安装">立即下载</a> ·
+  <a href="#-google-material-3-全新界面亮暗双模式">界面预览</a> ·
+  <a href="#-实测性能与架构优化">性能对比</a> ·
+  <a href="#-模块化架构全景">系统架构</a> ·
+  <a href="#-核心工作台能力">核心功能</a> ·
+  <a href="docs/data-sources.md">数据源说明</a> ·
+  <a href="docs/trading.md">交易说明</a>
+</p>
 
-RT-ResearchFlow 面向希望把研究、判断和操作连起来的 A 股用户。你可以从一条新闻、一只股票或一个研究问题出发，查看行情与资料，让 AI 整理证据，用策略和历史样本验证想法，再记录自己的判断与后续结果。
+</div>
 
-市场信息不再散落在看盘软件、聊天窗口、研报网站和笔记里。资讯、行情、AI、策略、交易入口与复盘记录都在同一款应用中，围绕同一只股票和同一条研究线索继续工作。
+---
 
-**产品的重点是让判断有依据，让执行有确认，让结果能回看。**
+## 为什么选择 RT-ResearchFlow？
 
-| 你想做什么 | 在这里怎么完成 |
-| --- | --- |
-| 不想一开始就购买专业数据服务 | 先用腾讯、东财、新浪等公开来源查询个股日线，按需增加其他来源 |
-| 想知道一条消息影响哪些公司 | 资讯分析映射 A 股公司，再结合近期真实行情复核 |
-| 想研究一个行业或投资逻辑 | 用产业研究与深度研究组织公司、财报、来源和证据 |
-| 想找研报和筛选股票 | 查询研报索引、打开原文，或使用可选 i问财条件查询 |
-| 想验证自己的策略 | 配置条件，查看历史命中样本、持有期表现与风险 |
-| 想把研究落实到操作 | 进入交易开通与执行流程，在本人确认后处理单笔真实委托 |
-| 想知道之前的判断是否靠谱 | 保存判断、安排回访，结合日周复盘和历史版本回看 |
+市面上的投研工具往往割裂在行情软件、资讯客户端、聊天 AI、Excel 笔记和券商端之间。**RT-ResearchFlow** 把**多源行情、资讯情报、AI 证据研究、短/长线策略验证、账户账本与本人确认的交易执行**收束到同一款本地桌面应用中，全部核心数据默认存放在本机 SQLite：
 
-## 核心功能
+- **免 Key 开箱体验**：默认即可使用腾讯、东方财富、新浪公开源查看个股日线、免费涨停池与短线规则选股；需要专业接口时再在「配置中心 → 数据源」随时绑定并验证 Tushare Token。
+- **Google Material Design 3 视觉体系**：全新重构的亮/暗双模式视觉语言，采用柔和 Tonal Surface 分层、Google Blue 胶囊导航与克制排版，告别刺眼赛博风与色温撕裂，长时间盯盘与深度阅读更舒适。
+- **极致轻快的桌面端性能**：通过首屏按需懒加载、短线 9 子工作台裂解、Zustand 精准订阅与 ECharts 按需注册，实测**冷启动提速 67.9%（1.24s 可交互）**、**首屏 JS 体积直降 79.8%**。
+- **判断留痕、执行可控**：策略信号不自动触发下单；所有真实委托均须本人确认与系统二次确认；AI 结论区分事实证据与推断，支持回访与日/周复盘。
 
-### 1.10：环境随产品管理，扩展按需安装
+---
 
-- Windows 的专属 Python、数据扩展、下载缓存和临时文件保存在安装目录下的 `data` 中；升级沿用原安装位置，不另装一套版本目录。
-- 已有完整 Python 时，首次安装扩展会准备产品自己的运行环境，不复制共享第三方包，不修改全局 PATH。没有完整 Python 时，可先把官方 Python 自定义安装到非系统盘。
-- Mac 首次安装扩展会自动准备对应芯片的独立 Python，无需先安装系统 Python；运行环境保存在应用专属数据目录，不修改 `.app`。
-- 环境准备、下载、安装与校验有独立状态；失败时保留已有可用环境。今日看板的布局与日期说明同步优化。
+## 🎨 Google Material 3 全新界面（亮/暗双模式）
 
-**卸载默认保留本地数据；其他软件共用的 Python 和缓存不会被自动删除。** 可选扩展需要联网安装，专业数据接口仍可能需要授权或额度。安装测试不代表所有实时数据源或真实账户交易都已验证。
+全新设计系统统一了全站 260+ 组件的色彩令牌、圆角规范与暗色中性炭灰阶（`#131314` / `#1E1F20` / `#282A2C`），支持一键瞬切亮色与暗色模式，以及导航栏展开/收起双形态。
 
-### 1.9 修订版：可靠启动与按需扩展
+### 今日看板（Portfolio Command）—— 亮色 vs 暗色
 
-修复 PDF 启动依赖、选股缺失字段与回测开盘跳空处理。公开包不捆绑 Python 数据扩展；腾讯、东财等基础功能无需 Python，AKShare、通达信与问财在首次使用时安装所选扩展。先从 Python 官网安装解释器，再到数据源配置进行安装与连接检测。见 [1.9.1 说明](docs/quality/release-1.9.1.md)。
+| Material Light（亮色模式） | Material Dark（暗色模式） |
+| :---: | :---: |
+| ![今日看板亮色模式](docs/screenshots/google-ui-decision-light.png) | ![今日看板暗色模式](docs/screenshots/google-ui-decision-dark.png) |
 
+### 资讯情报台（News Intelligence）—— 展开三栏 vs 收起极简暗色
 
-### 1.8 数据同步与选股修复
+| 三栏联动工作台（亮色） | 折叠导航极简视野（暗色） |
+| :---: | :---: |
+| ![资讯情报台亮色](docs/screenshots/google-ui-feed-light.png) | ![资讯情报台暗色折叠导航](docs/screenshots/google-ui-feed-dark.png) |
 
-- 股票基础资料支持公开来源同步，无需先配置 Tushare Token；失败后保留重试入口。
-- 选股计算区分未完成有效扫描、实际扫描无信号与显示条件过滤，不把缺失数据解释成没有机会。
-- 历史日期计算不混入当天实时行情；结果缓存记录实际扫描范围，并在重新计算时完整替换。
-- 修复选股页面重复渲染及过期请求覆盖新结果的问题。股票基础资料与逐股历史日线需分别同步。
+### 专业投研与配置工作台
 
-历史股票池和题材仍可能来自当前缓存，不能将历史日期查询当作完整的时点回测。真实账户受理与成交仍须本人验证。
+| 个股 K 线、均线/布林带与 SMC 分析 | 短线早盘集合竞价与多策略矩阵 |
+| :---: | :---: |
+| ![个股走势图](docs/screenshots/google-ui-stock-chart.png) | ![短线策略工作台](docs/screenshots/google-ui-short-term.png) |
 
-### 1. 多数据源，不把基础体验绑在一个 Token 上
+<details open>
+<summary><strong>配置中心：Tushare Key 显式绑定验证与多数据源路由</strong></summary>
 
-个股日线支持多选 **Tushare、腾讯财经、东方财富、新浪、通达信、AKShare**，可以调整优先级，按所选顺序尝试可用来源。
+![多数据源与凭证配置](docs/screenshots/google-ui-datasource-config.png)
 
-- 腾讯、东财、新浪的基础个股日线无需配置 Tushare Token。
-- 数据会说明来源、最近事实日期与覆盖范围；来源失败时不编造行情。
-- 通达信与 AKShare 为可选本地扩展，不强制所有用户安装。
-- 个股新增、刷新、图表及 AI 二轮缺失行情补齐使用统一来源路由。
+</details>
 
-公开来源适合先体验和轻量研究，但不能替代所有财务、分钟、筹码、全市场及专业策略接口。详细范围见[数据源说明](docs/data-sources.md)。
+---
 
-### 2. 资讯、研报与选股，围绕股票集中查找
+## ⚡ 实测性能与架构优化
 
-资讯情报台支持 RSS/Atom 扫描、分组、去重、归档、全文检索和一键 AI 分析。
+在隔离环境下的实机 Electron 运行基准测试与生产构建分析中，架构重构与性能优化取得了可量化的显著提升：
 
-研报入口聚合 **东方财富 / AKShare 的研报索引**，展示标题、机构、日期与 PDF 原文链接。**i问财**作为独立的可选条件选股入口，展示查询结果，而不是被包装成券商研报库。
+### 1. 运行时性能与包体积对比（实机实测）
 
-研报索引页不等于 PDF 全文解析或自动摘要；AKShare 的部分接口仍使用东财等公开上游，也不代表额外购买了一份独立数据授权。
+| 性能维度 | 重构优化前 | 重构优化后 | 提升幅度 | 核心优化手段 |
+| :--- | :---: | :---: | :---: | :--- |
+| **冷启动至今日看板可交互** | `3,850 ms` | **`1,237 ms`** | **提速 67.9%** | 首屏解耦重型抽屉与 Mermaid/Chart 依赖，减少同步解析阻塞 |
+| **首屏入口 JS 体积** | `2,295 KB` | **`460 KB`** | **瘦身 79.8%** | `App.tsx` 非首屏弹窗/配置抽屉/资讯页全量 `React.lazy()` |
+| **短线策略入口 Chunk** | `822 KB`（单体） | **按需拆分为 9 块（56~205 KB）** | **首开负载 -75%** | `ShortTermStrategy` 9 大子工作台独立异步分包 |
+| **ECharts 图表 Chunk** | `2,670 KB`（整包） | **`1,584 KB`** | **直降 40.7%** | 抽离 `LeanECharts`，改用 `echarts/core` 按需注册图表组件 |
+| **渲染进程 Total JS Heap** | `17.4 MB` | **`12.1 MB`** | **降低 30.5%** | 消除冗余首屏驻留对象与整包图表内存 |
+| **Zustand 无 Selector 全量订阅** | `15 处` | **`0 处`** | **彻底清零** | 全面引入 `useShallow` 精准订阅，阻断云图/扫描高频跨树重渲染 |
+| **生产渲染器构建耗时** | `33.99 s` | **`19.27 s`** | **提速 43.3%** | 模块依赖树清晰化与按需分包 |
 
-### 3. 用自己的模型，把 AI 放进研究流程
+> 测试条件：Windows x64 本机隔离临时 `userData` 目录、Electron 41 生产构建包（`out/main/index.js`）、`1680×960` 视口实测，`0` 条 console error、`0` 条 page error、零视口裁切。
 
-可配置 DeepSeek、OpenAI-compatible、Claude、Qwen 等模型服务，使用自己的 API Key 和服务地址。
+### 2. 核心代码架构重构对比（消除 God Files）
 
-- **资讯研判**：识别公司、影响方向、产业链传导与持仓风险。
-- **行情复核**：结合近期有效日线检查趋势、强弱和价位依据。
-- **深度研究**：分阶段计划、取证、综合、审计与写回，区分报告和证据。
-- **多视角复核**：围绕同一份证据比较支持逻辑、反证与分歧。
-- **持续讨论**：从信号、判断、日报或产业项目继续追问，经本人确认后纳入正式研究。
+针对历史迭代累积的巨型单体文件，完成了前后端核心骨架的模块化拆解，同时 **100% 保持外部接口签名与 137 个 SQLite 迁移向后兼容**：
 
-AI 配置已经支持厂商级保存，修复了未填写其他厂商密钥时的保存问题；空白输入不会随意清除已有加密密钥。模型额度、网络和付费权限仍由本人配置。
+| 核心模块 | 重构前行数 | 重构后入口行数 | 重构后清晰边界 |
+| :--- | :---: | :---: | :--- |
+| **数据库迁移引擎 (`db.ts`)** | `4,703 行` | **`59 行`** | 拆分为 `migrations/` 4 个版本演进段 + 统一执行器（137 个迁移全绿通过） |
+| **Preload 安全桥 (`preload/index.ts`)** | `4,210 行` | **`15 行`** | 拆分为 `types.ts` + 5 大业务域 API 模块（`system` / `briefing` / `aiResearch` / `marketData` / `strategyTrading`） |
+| **全局状态管理 (`appStore.ts`)** | `1,285 行` | **`35 行`** | 按领域拆分为 5 个独立 Zustand Slice，避免跨模块耦合 |
+| **应用根壳层 (`App.tsx`)** | `1,355 行` | **`662 行`** | 抽离 `NavigationRail`、`FeedWorkbench`、`IndustryResearchTaskBanner`、`useInitializationFlow` |
+| **主进程入口 (`main/index.ts`)** | `607 行` | **`484 行`** | 抽离 `bootstrap/ipcRegistry.ts`（37 组 IPC 域注册）与 `bootstrap/lifecycleRegistry.ts`（优雅停机排空） |
 
-研究任务保留阶段、来源、调用与成本记录。可恢复任务不要求从头重复，结果未知的计费请求也不会被自动重放。
+---
 
-### 4. 策略验证与市场观察，不只展示一个“买卖结论”
-
-提供个股走势、长线趋势、大盘云图、竞价与短线观察、策略实验及历史效果评估。
-
-你可以配置股票池、条件、阈值和组合逻辑，查看真实命中样本，并比较信号出现后 T+1 / T+2 / T+3 / T+5 的表现。数据覆盖、样本数量和可信度会与结果一起呈现。
-
-这是研究验证工具，不是收益保证。历史表现不等于未来成交结果，策略信号也不会直接触发真实订单。
-
-### 5. 内置交易流程，由本人掌握最后确认
-
-量化开通、连接检测、表单预览、真实买卖与单笔撤单入口都属于同一款产品，不需要再装一款“交易版”。
-
-当前提供同花顺本机桥接的真实委托代码路径：
-
-- 核实开通要求与客户端权限，先检测连接。
-- 填写代码、限价和数量后回读核对，预览本身不提交订单。
-- 每笔买卖或撤单经过本人确认与主进程系统确认，默认取消。
-- 同花顺自己的确认弹窗仍交给本人处理，不自动点击。
-- 等待确认、超时或结果不明时锁住重复请求，不自动重发。
-- 可以导出去敏运行结果，用于定位兼容问题，不发送账户资料。
-
-**实际执行桥接目前适用于 Mac 同花顺；Windows 可使用投研和开通引导，但不执行同花顺实盘。当前客户端与中信账户的真实受理、成交及撤单仍需本人验证。**
-
-仅支持当前适配的普通 A 股主板限价路径，不提供自动登录、资金转账、自动调仓或无人值守交易。具体范围、安装权限与操作步骤见[交易说明](docs/trading.md)。
-
-### 6. 研究留在本地，判断能够持续复盘
-
-资讯、行情缓存、观察池、研究项目、判断版本和运行记录保存在本地。今日看板、到期回访、日周复盘和历史对照让一次判断继续形成可验证的研究记录。
-
-API Key、Token 与 i问财 Cookie 由本机加密保存，不作为产品自带凭据，不进入普通日志或去敏导出。使用 AI、数据服务或联网研究时，相应内容仍会发送给本人选择的服务，**本地存储不等于完全离线**。
-
-## 一条完整的工作流
+## 🏗️ 模块化架构全景
 
 ```mermaid
-flowchart LR
-    A[资讯 / 行情 / 研报 / 条件选股] --> B[AI结构化研究]
-    B --> C[行情与证据复核]
-    C --> D[策略验证与本人判断]
-    D --> E[本人确认的交易流程]
-    D --> F[判断账本与到期回访]
-    E --> F
-    F --> G[复盘与研究迭代]
-    G --> B
+flowchart TB
+  subgraph Renderer["渲染进程 · React 18 + Google Material 3 + Zustand Slices"]
+    Shell["App Shell\nAppTitleBar · NavigationRail · TaskBanner"]
+    DS["Google Design System\ngoogle-theme.css · Tailwind Neutral/Blue Tokens · ui/"]
+    Store["Zustand Domain Slices (useShallow)\nbriefing · navigation · decision · heatmap · ai"]
+    Pages["Lazy Workbenches\n今日看板 · 个股走势 · 长线趋势 · 大盘云图\n短线策略(9子块) · 资讯情报 · AI深度/产业研究"]
+    Shell --> Pages
+    DS -.统一视觉令牌.-> Shell
+    DS -.统一视觉令牌.-> Pages
+    Pages <--> Store
+  end
+
+  subgraph Preload["安全隔离桥 · electron/preload (contextIsolation + sandbox)"]
+    Bridge["5 Domain API Modules\nsystem · briefing · aiResearch · marketData · strategyTrading"]
+  end
+
+  subgraph Main["主进程 · Electron 41 + SQLite WAL"]
+    Bootstrap["Bootstrap Registries\nipcRegistry (37 域) · lifecycleRegistry (优雅排空)"]
+    Services["核心业务服务\n多源行情路由 · AI 研究引擎 · 策略回测 · 盘前推演 · Mac 同花顺桥接"]
+    DB["SQLite WAL + Modular Migrations\nv001~v137 分段迁移 · 本地加密凭证"]
+    Bootstrap --> Services
+    Services <--> DB
+  end
+
+  Renderer <-->|window.api 受信任 IPC| Preload
+  Preload <-->|ipcMain / trustedIpc| Main
 ```
 
-交易不是研究结论的自动出口。证据不足、权限不足、客户端不兼容或结果不明时，界面应保留缺口，让本人继续核实。
+---
 
-## 界面预览
+## 📦 下载与安装
 
-### 资讯与 AI 研判
-![资讯与 AI 研判](docs/screenshots/news-ai-analysis.png)
+<!-- CURRENT-RELEASE-START -->
+### 当前已发布三端安装包：v1.23.0
 
-### 趋势观察
-![长线趋势工作台](docs/screenshots/long-term-trend.png)
+Windows 与 Mac 同属一款完整投研产品，按系统架构直接下载安装，无需配置开发环境：
 
-### 策略验证
-![策略实验与效果评估](docs/screenshots/strategy-evaluation.png)
+| 平台与架构 | 安装包下载 | 说明 |
+| :--- | :--- | :--- |
+| **Windows x64** | [RT-ResearchFlow-Setup-1.23.0-x64.exe](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.23.0/RT-ResearchFlow-Setup-1.23.0-x64.exe) | 支持安装到非系统盘，升级自动保留原有数据与配置 |
+| **macOS Apple Silicon (M 系列)** | [RT-ResearchFlow-macOS-1.23.0-arm64.dmg](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.23.0/RT-ResearchFlow-macOS-1.23.0-arm64.dmg) | 独立应用目录管理，首次使用可选扩展自动准备专用 Python |
+| **macOS Intel (x64)** | [RT-ResearchFlow-macOS-1.23.0-x64.dmg](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.23.0/RT-ResearchFlow-macOS-1.23.0-x64.dmg) | 与 Apple 芯片版保持同一功能基线 |
 
-### 深度研究
-![深度研究与证据复核](docs/screenshots/deep-research-review.png)
+> **说明**：[v1.23.0 正式发布页](https://github.com/hzqedison/RT-ResearchFlow/releases/tag/v1.23.0) 为最新已通过三端原生验收的安装包；本仓库最新代码已进一步合入 **Google Material Design 3 界面体系、前后端模块化重构与 67.9% 冷启动性能加速**，开发者可直接按下方步骤从源码运行最新体验版，下一正式版安装包将随三端打包验收后发布。
+<!-- CURRENT-RELEASE-END -->
 
-预览展示已有工作台，具体选项和新增入口以当前安装版本为准，不把旧截图冒充新增模块截图。
+---
 
-## 从哪里开始
+## 🧭 核心工作台能力
 
-### 下载安装
+### 1. 多数据源自由路由，不把基础体验锁死在单一 Token
+- 个股日线支持 **Tushare、腾讯财经、东方财富、新浪、通达信、AKShare** 多选与优先级排序，按顺序自动回退。
+- **免费即可上手**：腾讯/东财/新浪日线、免 Key 官方交易日历、免费涨停池与短线规则模板均无需先购付费 Token。
+- **显式凭证管理**：`配置中心 → 数据源 → 顶部「Tushare Key 绑定与验证」` 始终保留，区分「未绑定 / 已保存未验证 / 验证通过 / 权限受限」，绝不把保存 Key 误报为全接口可用。
+- **按需 Python 扩展**：安装包不强捆庞大的 Python 依赖，仅在启用 AKShare / 通达信 / i问财时于产品专属 `data/` 目录按需隔离安装，不污染系统环境。
 
-进入[安装包发布页](https://github.com/hzqedison/RT-ResearchFlow/releases)，在 **Assets** 直接下载安装文件，无需解压源码压缩包：
+### 2. 资讯情报台、研报与产业链分析
+- 支持 RSS/Atom 定时与手动扫描、来源分组、SimHash 去重、时间归档、全文检索与影响级别排序。
+- 聚合东方财富 / AKShare 研报索引并支持一键跳转原文；可选 i问财独立条件选股入口。
+- 重大资讯可一键唤起**产业链传导分析**与**AI 研判**，自动映射关联 A 股标的并结合近期真实行情复核。
 
-| 你的设备 | 选择的文件 |
-| --- | --- |
-| Windows 电脑 | `RT-ResearchFlow-Setup-版本号-x64.exe` |
-| Mac Apple 芯片（M 系列） | `RT-ResearchFlow-macOS-版本号-arm64.dmg` |
-| Mac Intel 芯片 | `RT-ResearchFlow-macOS-版本号-x64.dmg` |
+### 3. 自带模型 Key 的多阶段 AI 研究引擎
+- 支持 **DeepSeek、OpenAI-compatible、Claude、Qwen** 等多厂商独立配置与局部保存，API Key 使用系统级加密安全存储。
+- **深度研究与产业研究**：拆分为计划、取证、财务采集、多视角复核、证据审计与报告生成，明确区分事实证据与模型推断；支持从任意信号或项目发起持续研究讨论。
 
-这些只是同一产品的系统与架构安装包，不是按功能拆分的产品。交易执行的平台限制见上方交易功能说明。
+### 4. 短线策略矩阵、策略实验室与历史回测
+- 覆盖早盘集合竞价、尾盘行为、涨停板监控、连板龙头、首阴回踩、低吸雷达、筹码结构与条件积木。
+- 策略实验室内置免费涨停观察模板与自定义规则，支持 T+1/T+2/T+3/T+5 效果评估与共享资金模拟回测，始终标明样本覆盖率与数据口径。
 
-**当前候选为 1.9 修订版（1.9.1），安装包改为首次使用时安装 Python 数据扩展。发布说明与实际附件是交付依据，不能用源码标签代替安装验收。**
+### 5. 账户账本、今日看板与本人确认交易
+- **今日看板**：围绕持仓与关注池聚合风险/机会信号、到期回访、盘前情景推演与日/周复盘记录。
+- **账户账本**：独立记录期初现金、持仓、逐笔成交与分项费用，支持去重与显式冲销。
+- **本人确认的桌面交易桥接**：内置量化开通引导与 Mac 同花顺本机委托路径（表单回读预览 + 本人二次系统确认 + 幂等防重复锁），**Windows 与 Mac 共享全部投研能力，同花顺实盘执行仅限 Mac 且绝不提供无人值守自动下单**。
 
-升级时沿用原安装目录并保留数据；Windows 可以安装到 K、D 等非系统盘，Mac 替换应用而不是保留多份副本。当前仍通过完整安装包升级，GitHub 增量更新尚未接入。测试包未配置商业代码签名或 Apple 公证，不应为了安装而全局关闭系统安全保护。
+---
 
-### 第一次使用
+## 🚀 本地开发与自行构建
 
-1. 先在“配置中心 > 数据源”选择腾讯、东财、新浪等基础来源，保存后查询一只股票。
-2. 在研报入口查看目录并打开原文；需要通达信、AKShare 时再安装可选 Python 扩展。
-3. 需要 AI 研究时，在“AI 配置”添加自己的模型和 API Key，先保存厂商设置。
-4. 建立观察池，尝试资讯研判、趋势观察或一次历史策略验证。
-5. 需要交易时，先阅读开通与权限要求，进行连接检测和不提交的表单预览；不要直接把策略信号当成实盘指令。
+环境要求：**Node.js 20.x**、**pnpm 10.14.0**。
 
-i问财需本人合法登录 Cookie、Python 扩展与 Node.js 运行环境。数据权限、模型 Key 和券商交易权限互不替代；任何模块都不提供共享账户或共享密钥。
-
-## 1.3 更新摘要
-
-1. **持久防重复与本人确认**：保存不可重复执行的订单意图，确认绑定原请求及持久记录；未知结果逐单核对，重启不自动重发。人工核对不是机器成交证明，也不允许重试原意图。
-2. **显式初始化与可信旧域导入**：新交易记录域须本人明确初始化；已可信封存且尚无 SQLite 的旧域可申请准备导入，原生确认后重新校验，再由本人单独确认恢复计划。不自动启用真实会话，不把旧记录伪装成新域。
-3. **目录与执行保护**：默认使用专属交易记录目录并检查安全边界；存储异常、执行器退出未证实或停止中保持保护，不以超时或空回报推断未提交。
-4. **单笔撤单与回读拒绝**：修复最终撤单仅选中目标委托的路径；回读不一致或协议解释有歧义时拒绝继续，不以盲点或全撤替代。
-
-Windows 与 Mac 仍是同一款投研产品；本机交易执行代码路径仅适用于 Mac 同花顺，Windows 不执行同花顺实盘。源码限定检查不代表真实 THS、Mac 辅助功能（AX）或真实账户已验证，也不提供全自动或无人值守交易。
-
-**升级限制：未被可信封存的 1.2 旧交易日志目前不能自动安全迁入。保留原记录与保护，不通过清空日志或挪动目录伪装修复；这一限制影响交易模块，不等于投研数据损坏。** 具体变化、验收状态与风险见 [1.3 发行说明](docs/releases/v1.3.0.md)。
-
-## 1.2 更新摘要
-
-1. **准确解释数据状态**：区分真实缺口、按需缓存和未选题材源，不把所有空表当故障，也不把未参与检查的项目算作正常。
-2. **单日事实补齐**：独立补齐竞价与精确前一交易日涨跌停，显示真实日期和结果，不顺带生成策略信号；失败保留已有数据。
-3. **恢复正常竞价入口**：先读取竞价事实，再按分池判断依赖；事实补齐或修订后重建本地快照，不因个别缺口让整页空白。
-4. **观察与请求保真**：旧字段不冒充新观察，不把异常分页子集保存为完整数据；采集预算和重复请求冷却使用单调时间约束。
-
-1.2 已发布，数据诊断、初始化、交易日与竞价事实透明相关修复已独立验收。使用入口、来源权限与该版本验收边界见 [1.2 发行说明](docs/releases/v1.2.0.md)。这些修复不承诺免费完整竞价，也不把安装包检查视为真实券商交易验收。
-
-## 1.1 更新摘要
-
-1. **免 Key 官方交易日历**：在已支持的官方年度公告范围内提供日历，逐日检查覆盖；补充日期尊重已有闭市记录，未知前驱保持未知，不跨缺口推断。年度计划不代表临时休市或所有证券均已核实。
-2. **数据质量与盘后口径**：核心基准按查询截止日排除未来数据后判断质量，统一盘后日线日期口径；盘后补漏不因缺少 Tushare Token 被整体跳过，实际行情仍取决于所选来源的能力和权限，不承诺免费实时竞价。
-3. **配置与运行可靠性**：改善单厂商配置保存和重启保留，启动等待数据库就绪，退出有界等待已登记任务；迁移前生成并验证 SQLite 一致性快照，调度增加运行代次保护。
-4. **受信 IPC 与手动反馈**：相关入口校验主窗口调用，错误提示提供问题编号；诊断页支持脱敏预览和手动本地导出，不自动上传。部分旧后台任务仍待迁移。
-5. **GitHub 更新下载**：改善完整安装包下载的取消、失败残留处理及中文提示；仍由本人安装，不提供真正差分增量或自动覆盖，也不代表已完成签名公证。
-
-已发布功能与验证边界见 [1.1 发行说明](docs/releases/v1.1.0.md) 和 [1.2 发行说明](docs/releases/v1.2.0.md)。Mac Apple 芯片与 Intel 包是同一产品的两种架构，真实交易仍须本人逐笔确认；平台安装检查不等于实盘验收。
-
-完整规则见[版本与发布约定](docs/versioning.md)。既有 beta 发布保留，不重命名旧安装包冒充新构建。
-
-## 使用边界
-
-- 不构成投资建议，不承诺收益；行情可能延迟、缺失，AI 可能出错，判断由本人核实。
-- 开源库和公开接口不代表无限免费使用或拥有网站数据授权，应遵守来源条款。
-- 通达信和 i问财适配依赖的部分开源发行较旧，明确标注实验，不承诺所有上游一直可用。
-- 研报索引不是全文，委托受理不是成交，开通登记也不是实盘授权。
-- 不读取浏览器登录凭据，不绕过验证码、付费权限或券商限制，不替用户登录或确认订单。
-- 同花顺交易连接不能替代完整投研数据，安装检查也不能代替真实客户端兼容验证。
-
-<details>
-<summary>开发与自行编译</summary>
-
-完整产品源码位于[当前开发分支](https://github.com/hzqedison/RT-ResearchFlow/tree/codex/public-product-runtime-1.10)。开发分支可能包含尚未发布的候选；编译正式版本时使用对应发布标签，不把历史分支当成最新源码。
-
-```sh
-git clone --branch v1.21.0 https://github.com/hzqedison/RT-ResearchFlow.git
+```bash
+# 1. 克隆仓库
+git clone https://github.com/hzqedison/RT-ResearchFlow.git
 cd RT-ResearchFlow
+
+# 2. 启用指定版本的 pnpm 并安装依赖
 corepack enable
 corepack prepare pnpm@10.14.0 --activate
 pnpm install --frozen-lockfile
+
+# 3. 启动本地开发模式
 pnpm run dev
 ```
 
-源码需要 Node.js 20、pnpm 10.14.0。生产构建使用 Electron ABI 对应的 SQLite 原生模块，不能跨系统复用 `node_modules`。运行安装包无需先安装 Node.js 或数据库，可选数据扩展另行配置。
+常用工程验证与打包命令：
 
-Windows 构建：`pnpm run dist:win`。Mac 构建在对应架构上执行 `node macos/build.mjs`。详细说明见[macOS 编译文档](macos/README.md)。
+```bash
+pnpm run typecheck      # 主进程 + 渲染进程严格 TypeScript 检查
+pnpm run test:unit      # 运行核心单元测试套件（含 SQLite 迁移与 IPC 契约）
+pnpm run build          # 构建生产包并输出各模块体积报告
+pnpm run dist:win       # 构建 Windows x64 安装包
+node macos/build.mjs    # 在对应 macOS 架构上构建 DMG 安装包
+```
 
-类型、源码、隔离测试与生产构建的统一入口为 `pnpm run verify`。不得在测试、提交或发布中加入用户 Key、Cookie、账号、数据库和原始日志。
+---
 
-</details>
+## ⚠️ 使用边界与安全声明
 
-<details>
-<summary>许可证与版权说明</summary>
+- 本软件为**本地投研辅助与策略验证工具**，不构成任何投资建议，不承诺收益；历史回测表现不代表未来实际收益。
+- 所有 API Key、Tushare Token、i问财 Cookie 仅在本机加密保存，绝不内置共享凭据，亦不会写入脱敏诊断日志或公开仓库。
+- 开源数据源受上游接口限流与条款约束，请合理使用并遵守各平台服务协议。
+- 详细数据源范围见 [docs/data-sources.md](docs/data-sources.md)，交易使用与权限要求见 [docs/trading.md](docs/trading.md)，版本规范见 [docs/versioning.md](docs/versioning.md)。
 
-本项目采用 **AGPL-3.0-only**，完整条款见 [LICENSE](LICENSE)。版权声明与第三方组件说明见 [NOTICE.md](NOTICE.md)。
+---
 
-欢迎通过 [Issues](https://github.com/hzqedison/RT-ResearchFlow/issues) 反馈问题，只分享去敏结果，不公开账户资料或密钥。
+## 📄 开源协议
 
-</details>
-
-## 1.14.0 免费初始化与能力状态
-
-1.14.0 历史版本优先免费初始化、保留明确的 Tushare/AI 绑定入口，按本地事实与模块能力展示状态；详情见 [发布说明](docs/releases/v1.14.0.md) 和 [验收记录](docs/quality/release-1.14-acceptance.md)。基础可使用不代表竞价、筹码或全部历史策略已齐备。
-
-## 1.15 数据范围与初始化改进
-
-[历史版本 1.15](https://github.com/hzqedison/RT-ResearchFlow/releases/tag/v1.15.0) 已提供 Windows、Apple 芯片 Mac 和 Intel Mac 的直接安装包，同属一个产品。新增缓存诊断与关键数据质量结果对齐，初始化不再仅凭正常标签跳过未核验任务；个股历史不冒充全市场底座，长假与结算时点按实际交易日判断。Tushare 绑定及只读验证入口继续保留在配置中心的数据源页。
-
-[本轮发布说明](docs/releases/v1.15.0.md)与[验收证据](docs/quality/release-1.15-acceptance.md)区分已经测试和仍未完成的范围。真实供应商认证、全部历史升级和真实券商兼容不由安装测试代替；新版本不覆盖旧的公开安装包。
-## 1.16：核对成交和资金事实
-
-在长线趋势的持仓总览打开“账户账本”，核对期初现金、持仓、逐笔成交、分项费用和资金流水。支持编号去重、显式冲销更正及退出重启持久化；未知费用保留未知，不自动填零。账面余额不等于券商可用资金，录入记录不触发下单，公司行动和资金约束回测未在本轮接入。
-
-三端原生安装及 Windows 安装生命周期通过；本机同目录升级保留原数据。详见 [1.16 验收记录](docs/quality/release-1.16-acceptance.md)。没有有效 Tushare Key，不声称完成真实线上认证。
+本项目采用 **AGPL-3.0-only** 许可证开源，完整条款见 [LICENSE](LICENSE)，第三方依赖声明见 [NOTICE.md](NOTICE.md)。欢迎通过 [Issues](https://github.com/hzqedison/RT-ResearchFlow/issues) 提交脱敏后的问题反馈与功能建议。

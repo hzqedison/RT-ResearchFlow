@@ -1,15 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { FACT_REASON_MESSAGES, type FactSyncReceipt } from '../../../electron/shared/dataReadiness'
 import { useAppStore, type ShortTermSubTab } from '../../store/appStore'
-import { MorningAuction } from './MorningAuction'
-import { ClosingHalfHour } from './ClosingHalfHour'
-import { LimitBoardMonitor } from './LimitBoardMonitor'
-import { SecondBoardLeader } from './SecondBoardLeader'
-import { FirstYinDip } from './FirstYinDip'
-import { DipBuyRadar } from './DipBuyRadar'
-import { ChipMonitor } from './ChipMonitor'
-import { StrategyLab } from './StrategyLab/StrategyLab'
-import { StrategyBacktestPanel } from '../StrategyBacktest/StrategyBacktestPanel'
+const MorningAuction = lazy(() => import('./MorningAuction').then((m) => ({ default: m.MorningAuction })))
+const ClosingHalfHour = lazy(() => import('./ClosingHalfHour').then((m) => ({ default: m.ClosingHalfHour })))
+const LimitBoardMonitor = lazy(() => import('./LimitBoardMonitor').then((m) => ({ default: m.LimitBoardMonitor })))
+const SecondBoardLeader = lazy(() => import('./SecondBoardLeader').then((m) => ({ default: m.SecondBoardLeader })))
+const FirstYinDip = lazy(() => import('./FirstYinDip').then((m) => ({ default: m.FirstYinDip })))
+const DipBuyRadar = lazy(() => import('./DipBuyRadar').then((m) => ({ default: m.DipBuyRadar })))
+const ChipMonitor = lazy(() => import('./ChipMonitor').then((m) => ({ default: m.ChipMonitor })))
+const StrategyLab = lazy(() => import('./StrategyLab/StrategyLab').then((m) => ({ default: m.StrategyLab })))
+const StrategyBacktestPanel = lazy(() => import('../StrategyBacktest/StrategyBacktestPanel').then((m) => ({ default: m.StrategyBacktestPanel })))
 import {
   ConceptDataToolsButton,
   ShortTermDataToolsDrawer,
@@ -333,6 +333,7 @@ export function ShortTermStrategy(): JSX.Element {
 
       {/* 子 Tab 内容区 */}
       <div className="min-h-0 flex-1 overflow-hidden">
+        <Suspense fallback={<div className="flex h-full items-center justify-center bg-[var(--g-bg-canvas)] text-sm text-[var(--g-text-secondary)]">正在加载策略模块...</div>}>
         {subTab === 'morningAuction' && (
           <MorningAuction dataTools={compactDataTools} onOpenDataTools={() => setSyncMenuOpen(true)} />
         )}
@@ -400,6 +401,7 @@ export function ShortTermStrategy(): JSX.Element {
             onInitialEntryApplied={() => setBacktestEntry(null)}
           />
         )}
+        </Suspense>
       </div>
 
       <ShortTermDataToolsDrawer

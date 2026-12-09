@@ -1,15 +1,11 @@
-/**
- * FR-172: 统一产业分析抽屉
- *
- * 整合 FR-170（产业链图谱）与 FR-171（产业链传导分析）两个功能，
- * 以双 Tab 右侧抽屉形式呈现，默认展示"传导分析" Tab。
- *
- * 两个 Tab 内容同时挂载（CSS display:none 切换），保留各自内部 React 状态。
- */
+import { lazy, Suspense, useState } from 'react'
 
-import { useState } from 'react'
-import { SupplyChainContent } from '../SupplyChain/SupplyChainModal'
-import { IndustryChainContent } from './IndustryChainDrawer'
+const SupplyChainContent = lazy(() =>
+  import('../SupplyChain/SupplyChainModal').then((m) => ({ default: m.SupplyChainContent })),
+)
+const IndustryChainContent = lazy(() =>
+  import('./IndustryChainDrawer').then((m) => ({ default: m.IndustryChainContent })),
+)
 
 export interface IndustryAnalysisDrawerProps {
   open: boolean
@@ -20,6 +16,14 @@ export interface IndustryAnalysisDrawerProps {
   defaultChainId?: string
 }
 
+function DrawerPanelFallback() {
+  return (
+    <div className="flex flex-1 items-center justify-center bg-[var(--g-bg-canvas)] text-sm text-[var(--g-text-secondary)]">
+      正在加载产业分析模块...
+    </div>
+  )
+}
+
 export default function IndustryAnalysisDrawer({
   open,
   onClose,
@@ -27,33 +31,30 @@ export default function IndustryAnalysisDrawer({
   defaultChainId,
 }: IndustryAnalysisDrawerProps) {
   const [activeTab, setActiveTab] = useState<'supply' | 'chain'>('supply')
+  const [chainVisited, setChainVisited] = useState(false)
 
   if (!open) return null
 
   return (
     <div className="fixed inset-0 z-[9999]">
-      {/* 半透明遮罩 */}
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px]" onClick={onClose} />
 
-      {/* 抽屉主体 */}
       <div
-        className="absolute right-0 top-0 bottom-0 w-[85vw] max-w-[1400px] min-w-[700px] bg-white dark:bg-gray-900 flex flex-col shadow-2xl"
-        style={{ animation: 'slideInFromRight 0.25s cubic-bezier(0.4,0,0.2,1)' }}
+        className="absolute right-0 top-0 bottom-0 flex w-[85vw] max-w-[1400px] min-w-[700px] flex-col border-l border-[var(--g-border)] bg-[var(--g-surface)] text-[var(--g-text-primary)] shadow-g-3"
+        style={{ animation: 'slideInFromRight 0.2s cubic-bezier(0.2,0,0,1)' }}
       >
-        {/* 顶部工具栏 */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-200 dark:border-gray-700 shrink-0">
-          <span className="text-sm font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">
-            🔗 产业分析
+        <div className="flex shrink-0 items-center gap-3 border-b border-[var(--g-border-subtle)] px-5 py-3.5">
+          <span className="whitespace-nowrap text-[15px] font-medium text-[var(--g-text-primary)]">
+            产业分析
           </span>
 
-          {/* Tab 切换 */}
-          <div className="flex gap-1 ml-1">
+          <div className="ml-1 flex gap-1 rounded-full bg-[var(--g-surface-container)] p-1">
             <button
               type="button"
-              className={`text-xs px-3 py-1 rounded-full transition-colors whitespace-nowrap ${
+              className={`whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-medium transition-colors ${
                 activeTab === 'supply'
-                  ? 'bg-teal-600 text-white'
-                  : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                  ? 'bg-[var(--g-primary)] text-[var(--g-on-primary)] shadow-g-1'
+                  : 'text-[var(--g-text-secondary)] hover:text-[var(--g-text-primary)]'
               }`}
               onClick={() => setActiveTab('supply')}
             >
@@ -61,12 +62,15 @@ export default function IndustryAnalysisDrawer({
             </button>
             <button
               type="button"
-              className={`text-xs px-3 py-1 rounded-full transition-colors whitespace-nowrap ${
+              className={`whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-medium transition-colors ${
                 activeTab === 'chain'
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                  ? 'bg-[var(--g-primary)] text-[var(--g-on-primary)] shadow-g-1'
+                  : 'text-[var(--g-text-secondary)] hover:text-[var(--g-text-primary)]'
               }`}
-              onClick={() => setActiveTab('chain')}
+              onClick={() => {
+                setChainVisited(true)
+                setActiveTab('chain')
+              }}
             >
               产业链
             </button>
@@ -74,21 +78,25 @@ export default function IndustryAnalysisDrawer({
 
           <button
             type="button"
-            className="ml-auto text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl leading-none shrink-0 px-1"
+            className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-[var(--g-text-secondary)] transition-colors hover:bg-[var(--g-surface-container)] hover:text-[var(--g-text-primary)]"
             onClick={onClose}
             title="关闭"
+            aria-label="关闭产业分析"
           >
             ×
           </button>
         </div>
 
-        {/* 内容区：两个 Tab 同时挂载，CSS 控制显隐（保留各自内部状态）*/}
-        <div className={activeTab === 'supply' ? 'flex flex-1 flex-col min-h-0' : 'hidden'}>
-          <SupplyChainContent text={text} onClose={onClose} />
-        </div>
-        <div className={activeTab === 'chain' ? 'flex flex-1 flex-col min-h-0' : 'hidden'}>
-          <IndustryChainContent defaultChainId={defaultChainId} onClose={onClose} />
-        </div>
+        <Suspense fallback={<DrawerPanelFallback />}>
+          <div className={activeTab === 'supply' ? 'flex min-h-0 flex-1 flex-col' : 'hidden'}>
+            <SupplyChainContent text={text} onClose={onClose} />
+          </div>
+          {(activeTab === 'chain' || chainVisited) && (
+            <div className={activeTab === 'chain' ? 'flex min-h-0 flex-1 flex-col' : 'hidden'}>
+              <IndustryChainContent defaultChainId={defaultChainId} onClose={onClose} />
+            </div>
+          )}
+        </Suspense>
       </div>
     </div>
   )

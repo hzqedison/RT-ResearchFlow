@@ -1,0 +1,229 @@
+/* Google Material Design 3 / Google Workspace & Finance Design Tokens */
+:root {
+  --app-titlebar-height: 56px;
+
+  /* Surfaces */
+  --g-bg-canvas: #f8f9fa;
+  --g-surface: #ffffff;
+  --g-surface-container: #f1f3f4;
+  --g-surface-container-high: #e8eaed;
+  --g-surface-tint: #e8f0fe;
+  --g-surface-tint-hover: #d2e3fc;
+
+  /* Borders */
+  --g-border: #dadce0;
+  --g-border-subtle: #e8eaed;
+  --g-border-strong: #bdc1c6;
+
+  /* Typography */
+  --g-text-primary: #202124;
+  --g-text-secondary: #5f6368;
+  --g-text-tertiary: #80868b;
+
+  /* Brand & Accents (Google Blue + Semantic) */
+  --g-primary: #1a73e8;
+  --g-primary-hover: #1557b0;
+  --g-on-primary: #ffffff;
+  --g-primary-tonal-text: #1967d2;
+
+  --g-danger: #d93025;
+  --g-danger-soft: #fce8e6;
+  --g-danger-border: #f6aea9;
+
+  --g-success: #188038;
+  --g-success-soft: #e6f4ea;
+  --g-success-border: #a8dab5;
+
+  --g-warning: #e37400;
+  --g-warning-soft: #fef7e0;
+  --g-warning-border: #fde293;
+
+  /* Elevation */
+  --g-shadow-1: 0 1px 2px 0 rgba(60, 64, 67, 0.14), 0 1px 3px 1px rgba(60, 64, 67, 0.08);
+  --g-shadow-2: 0 1px 2px 0 rgba(60, 64, 67, 0.2), 0 2px 6px 2px rgba(60, 64, 67, 0.12);
+  --g-shadow-3: 0 4px 12px 0 rgba(60, 64, 67, 0.16), 0 8px 24px 4px rgba(60, 64, 67, 0.1);
+}
+
+.dark {
+  /* Material 3 Dark Neutral Surfaces */
+  --g-bg-canvas: #131314;
+  --g-surface: #1e1f20;
+  --g-surface-container: #282a2c;
+  --g-surface-container-high: #333537;
+  --g-surface-tint: rgba(138, 180, 248, 0.16);
+  --g-surface-tint-hover: rgba(138, 180, 248, 0.24);
+
+  /* Borders */
+  --g-border: #3c4043;
+  --g-border-subtle: #2d2f31;
+  --g-border-strong: #5f6368;
+
+  /* Typography */
+  --g-text-primary: #e8eaed;
+  --g-text-secondary: #9aa0a6;
+  --g-text-tertiary: #80868b;
+
+  /* Brand & Accents */
+  --g-primary: #8ab4f8;
+  --g-primary-hover: #aecbfa;
+  --g-on-primary: #062e6f;
+  --g-primary-tonal-text: #a8c7fa;
+
+  --g-danger: #f28b82;
+  --g-danger-soft: rgba(242, 139, 130, 0.15);
+  --g-danger-border: rgba(242, 139, 130, 0.35);
+
+  --g-success: #81c995;
+  --g-success-soft: rgba(129, 201, 149, 0.15);
+  --g-success-border: rgba(129, 201, 149, 0.35);
+
+  --g-warning: #fdd663;
+  --g-warning-soft: rgba(253, 214, 99, 0.15);
+  --g-warning-border: rgba(253, 214, 99, 0.35);
+
+  /* Elevation */
+  --g-shadow-1: 0 1px 2px 0 rgba(0, 0, 0, 0.35), 0 1px 3px 1px rgba(0, 0, 0, 0.22);
+  --g-shadow-2: 0 2px 6px 0 rgba(0, 0, 0, 0.42), 0 4px 12px 2px rgba(0, 0, 0, 0.26);
+  --g-shadow-3: 0 8px 24px 0 rgba(0, 0, 0, 0.55), 0 4px 12px 2px rgba(0, 0, 0, 0.32);
+}
+
+/* Google Material reusable component utilities */
+.g-canvas {
+  background-color: var(--g-bg-canvas);
+  color: var(--g-text-primary);
+}
+
+.g-surface {
+  background-color: var(--g-surface);
+  border: 1px solid var(--g-border);
+  border-radius: 16px;
+}
+
+.g-surface-elevated {
+  background-color: var(--g-surface);
+  border: 1px solid var(--g-border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--g-shadow-1);
+}
+
+.g-surface-tonal {
+  background-color: var(--g-surface-container);
+  border-radius: 12px;
+}
+
+.g-pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    color 150ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.g-pill-button:focus-visible {
+  outline: 2px solid var(--g-primary);
+  outline-offset: 2px;
+}
+
+.g-pill-primary {
+  background-color: var(--g-primary);
+  color: var(--g-on-primary);
+  border: 1px solid transparent;
+}
+
+.g-pill-primary:hover:not(:disabled) {
+  background-color: var(--g-primary-hover);
+  box-shadow: var(--g-shadow-1);
+}
+
+.g-pill-tonal {
+  background-color: var(--g-surface-tint);
+  color: var(--g-primary-tonal-text);
+  border: 1px solid transparent;
+}
+
+.g-pill-tonal:hover:not(:disabled) {
+  background-color: var(--g-surface-tint-hover);
+}
+
+.g-pill-outlined {
+  background-color: var(--g-surface);
+  color: var(--g-text-primary);
+  border: 1px solid var(--g-border);
+}
+
+.g-pill-outlined:hover:not(:disabled) {
+  background-color: var(--g-surface-container);
+}
+
+.g-input {
+  background-color: var(--g-surface-container);
+  color: var(--g-text-primary);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.g-input::placeholder {
+  color: var(--g-text-tertiary);
+}
+
+.g-input:hover {
+  background-color: var(--g-surface-container-high);
+}
+
+.g-input:focus {
+  outline: none;
+  background-color: var(--g-surface);
+  border-color: var(--g-primary);
+  box-shadow: 0 0 0 3px var(--g-surface-tint);
+}
+
+.g-nav-item {
+  border-radius: 9999px;
+  color: var(--g-text-secondary);
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.g-nav-item:hover {
+  background-color: var(--g-surface-container);
+  color: var(--g-text-primary);
+}
+
+.g-nav-item.is-active {
+  background-color: var(--g-surface-tint);
+  color: var(--g-primary-tonal-text);
+  font-weight: 600;
+}
+
+.g-nav-item.is-expanded:not(.is-active) {
+  background-color: var(--g-surface-container);
+  color: var(--g-text-primary);
+}
+
+.g-nav-item:focus-visible {
+  outline: 2px solid var(--g-primary);
+  outline-offset: 2px;
+}
+
+.g-nav-subitem {
+  border-radius: 9999px;
+  color: var(--g-text-secondary);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.g-nav-subitem:hover {
+  background-color: var(--g-surface-container);
+  color: var(--g-text-primary);
+}
+
+.g-nav-subitem.is-current {
+  background-color: var(--g-surface-tint);
+  color: var(--g-primary-tonal-text);
+  font-weight: 600;
+}

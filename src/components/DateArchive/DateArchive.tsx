@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useState } from 'react'
 import { useAppStore } from '../../store/appStore'
 import type { Briefing, DailyArchiveRow } from '../../../electron/main/database/types'
@@ -82,17 +83,7 @@ function timeText(ms: number): string {
 }
 
 export function DateArchive() {
-  const {
-    archiveDates,
-    briefings,
-    briefingSourceStats,
-    selectedBriefingId,
-    selectedDate,
-    selectedSourceId,
-    publicationTimeScope,
-    setFilter,
-    selectBriefing
-  } = useAppStore()
+  const { archiveDates, briefings, briefingSourceStats, selectedBriefingId, selectedDate, selectedSourceId, publicationTimeScope, setFilter, selectBriefing } = useAppStore(useShallow((s) => ({ archiveDates: s.archiveDates, briefings: s.briefings, briefingSourceStats: s.briefingSourceStats, selectedBriefingId: s.selectedBriefingId, selectedDate: s.selectedDate, selectedSourceId: s.selectedSourceId, publicationTimeScope: s.publicationTimeScope, setFilter: s.setFilter, selectBriefing: s.selectBriefing })))
   const [expandedYears, setExpandedYears] = useState<Set<string>>(new Set())
   const [expandedMonths, setExpandedMonths] = useState<Set<string>>(new Set())
   const [activePanelTab, setActivePanelTab] = useState<ArchiveSideTab>('sources')

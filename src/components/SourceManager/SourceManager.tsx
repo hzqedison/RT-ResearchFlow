@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useState } from 'react'
 import { useAppStore } from '../../store/appStore'
 import type { Source, ParseStrategy, SourceCategory } from '../../../electron/main/database/types'
@@ -89,7 +90,7 @@ function Toggle({
 }
 
 export function SourceManager() {
-  const { sources, loadSources } = useAppStore()
+  const { sources, loadSources } = useAppStore(useShallow((s) => ({ sources: s.sources, loadSources: s.loadSources })))
   const [showAddForm, setShowAddForm] = useState(false)
   const [editingSource, setEditingSource] = useState<Source | null>(null)
   const [addForm, setAddForm] = useState<AddSourceForm>({

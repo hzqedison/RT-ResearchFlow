@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -403,7 +404,7 @@ const candidateEvidenceLabel: Record<StructuredCandidateStock['evidenceLevel'], 
 }
 
 export function AIAnalysis() {
-  const { aiSessions, loadAISessions, isAnalyzing } = useAppStore()
+  const { aiSessions, loadAISessions, isAnalyzing } = useAppStore(useShallow((s) => ({ aiSessions: s.aiSessions, loadAISessions: s.loadAISessions, isAnalyzing: s.isAnalyzing })))
   const navigateToStock = useAppStore((state) => state.navigateToStock)
   const pendingDiscussionSessionId = useAppStore((state) => state.pendingResearchDiscussionSessionId)
   const clearPendingDiscussion = useAppStore((state) => state.clearPendingResearchDiscussion)

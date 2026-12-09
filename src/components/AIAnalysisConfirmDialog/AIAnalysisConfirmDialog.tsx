@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../../store/appStore'
 
@@ -8,7 +9,7 @@ const RATING_LABELS: Record<string, { label: string; color: string }> = {
 }
 
 export function AIAnalysisConfirmDialog() {
-  const { aiPendingAnalysis, setAIPendingAnalysis, runAIAnalysis, setActiveTab } = useAppStore()
+  const { aiPendingAnalysis, setAIPendingAnalysis, runAIAnalysis, setActiveTab } = useAppStore(useShallow((s) => ({ aiPendingAnalysis: s.aiPendingAnalysis, setAIPendingAnalysis: s.setAIPendingAnalysis, runAIAnalysis: s.runAIAnalysis, setActiveTab: s.setActiveTab })))
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
   const [showTushareWarning, setShowTushareWarning] = useState(false)
   const headerCheckboxRef = useRef<HTMLInputElement>(null)

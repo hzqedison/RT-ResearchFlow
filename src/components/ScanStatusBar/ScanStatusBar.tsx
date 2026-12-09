@@ -1,7 +1,8 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '../../store/appStore'
 
 export function ScanStatusBar() {
-  const { isScanning, decisionUnreadHighPriorityCount } = useAppStore()
+  const { isScanning, decisionUnreadHighPriorityCount } = useAppStore(useShallow((s) => ({ isScanning: s.isScanning, decisionUnreadHighPriorityCount: s.decisionUnreadHighPriorityCount })))
 
   return (
     <div className="flex items-center gap-3 px-4 py-2 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">

@@ -68,12 +68,24 @@ export default function QuantTradingOnboarding({ navigationExpanded }: { navigat
   }
 
   return <>
-    <button type="button" className={`qt-entry electron-no-drag app-primary-nav-button group relative flex h-11 shrink-0 items-center rounded-sm border border-transparent text-slate-500 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-1 motion-reduce:transition-none dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-cyan-200 dark:focus:ring-cyan-300 ${navigationExpanded ? 'w-full justify-start gap-3 px-3' : 'w-11 justify-center'}`} data-testid="quant-onboarding-open"
-      aria-label="量化开通" title="量化开通" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-        <path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3" />
-      </svg>
-      {navigationExpanded && <span className="min-w-0 flex-1 truncate text-left text-sm font-medium">量化开通</span>}
+    <button
+      type="button"
+      className={`qt-entry electron-no-drag g-nav-item group relative flex h-11 shrink-0 items-center ${navigationExpanded ? 'w-full justify-start gap-3 px-3.5' : 'mx-auto w-12 justify-center'}`}
+      data-testid="quant-onboarding-open"
+      aria-label="量化开通"
+      title="量化开通"
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      onClick={() => setOpen(true)}
+    >
+      <span className="relative flex h-6 w-6 items-center justify-center">
+        <svg className="g-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="10" rx="2.5" />
+          <path d="M8 10V7.5a4 4 0 0 1 8 0V10" />
+          <path d="M12 14v2.5" />
+        </svg>
+      </span>
+      {navigationExpanded && <span className="min-w-0 flex-1 truncate text-left text-[13.5px]">量化开通</span>}
     </button>
     <dialog ref={dialogRef} className="qt-dialog electron-no-drag" aria-labelledby="quant-onboarding-title"
       onCancel={(event) => { event.preventDefault(); setOpen(false) }} onClose={() => setOpen(false)}

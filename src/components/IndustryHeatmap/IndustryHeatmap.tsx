@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import ReactECharts from "echarts-for-react";
+import ReactECharts, { type LeanEChartsInstance } from "../shared/LeanECharts";
 import type { EChartsOption } from "echarts";
 import { useAppStore, type HeatmapProvider } from "../../store/appStore";
 import { getBeijingDate } from "../../utils/heatmapMomentum";
@@ -463,8 +463,8 @@ export function IndustryHeatmap() {
     }
   }, []);
 
-  const l1ChartRef = useRef<ReactECharts | null>(null);
-  const l2ChartRef = useRef<ReactECharts | null>(null);
+  const l1ChartRef = useRef<LeanEChartsInstance | null>(null);
+  const l2ChartRef = useRef<LeanEChartsInstance | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   // FR-114: 当前 treemap 上鼠标停留的行业名（用于懒加载完成后复刷 tooltip）
   const treemapHoverNameRef = useRef<string | null>(null);

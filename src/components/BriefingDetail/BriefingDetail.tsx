@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useEffect, useState } from 'react'
 import DOMPurify from 'dompurify'
 import { ImpactBadge } from '../ImpactBadge/ImpactBadge'
@@ -39,7 +40,7 @@ function publicationTimeLabel(briefing: Briefing): string {
 }
 
 export function BriefingDetail({ briefingId }: Props) {
-  const { aiHasApiKey, loadAISessions } = useAppStore()
+  const { aiHasApiKey, loadAISessions } = useAppStore(useShallow((s) => ({ aiHasApiKey: s.aiHasApiKey, loadAISessions: s.loadAISessions })))
   const [briefing, setBriefing] = useState<Briefing | null>(null)
   const [detailContent, setDetailContent] = useState<{
     content: string | null

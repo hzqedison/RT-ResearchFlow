@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useEffect, useMemo, useState } from 'react'
 import { useAppStore } from '../../store/appStore'
 import { BriefingCard } from '../BriefingCard/BriefingCard'
@@ -11,23 +12,7 @@ function briefingPriority(briefing: Briefing): number {
 }
 
 export function BriefingFeed() {
-  const {
-    briefings,
-    totalCount,
-    isLoadingBriefings,
-    selectedBriefingId,
-    briefingDeepLinkId,
-    selectedDate,
-    selectedSourceId,
-    publicationTimeScope,
-    briefingSourceStats,
-    currentPage,
-    selectBriefing,
-    clearBriefingDeepLink,
-    setFilter,
-    goToPage,
-    markAllRead
-  } = useAppStore()
+  const { briefings, totalCount, isLoadingBriefings, selectedBriefingId, briefingDeepLinkId, selectedDate, selectedSourceId, publicationTimeScope, briefingSourceStats, currentPage, selectBriefing, clearBriefingDeepLink, setFilter, goToPage, markAllRead } = useAppStore(useShallow((s) => ({ briefings: s.briefings, totalCount: s.totalCount, isLoadingBriefings: s.isLoadingBriefings, selectedBriefingId: s.selectedBriefingId, briefingDeepLinkId: s.briefingDeepLinkId, selectedDate: s.selectedDate, selectedSourceId: s.selectedSourceId, publicationTimeScope: s.publicationTimeScope, briefingSourceStats: s.briefingSourceStats, currentPage: s.currentPage, selectBriefing: s.selectBriefing, clearBriefingDeepLink: s.clearBriefingDeepLink, setFilter: s.setFilter, goToPage: s.goToPage, markAllRead: s.markAllRead })))
 
   const [chainText, setChainText] = useState<string>('')
   const [showChain, setShowChain] = useState(false)

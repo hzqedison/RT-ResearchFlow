@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useEffect, useState } from 'react'
 import { useAppStore } from '../../store/appStore'
 import type { AppSettingsRow } from '../../../electron/main/database/types'
@@ -59,7 +60,7 @@ function formatBytes(bytes: number): string {
 }
 
 export function Settings() {
-  const { settings, updateSettings } = useAppStore()
+  const { settings, updateSettings } = useAppStore(useShallow((s) => ({ settings: s.settings, updateSettings: s.updateSettings })))
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
 

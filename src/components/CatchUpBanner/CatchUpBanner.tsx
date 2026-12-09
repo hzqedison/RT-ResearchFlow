@@ -1,7 +1,8 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '../../store/appStore'
 
 export function CatchUpBanner() {
-  const { catchUpMessage, setCatchUpMessage } = useAppStore()
+  const { catchUpMessage, setCatchUpMessage } = useAppStore(useShallow((s) => ({ catchUpMessage: s.catchUpMessage, setCatchUpMessage: s.setCatchUpMessage })))
 
   if (!catchUpMessage) return null
 

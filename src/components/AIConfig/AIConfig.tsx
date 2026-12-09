@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow'
 import { useEffect, useState, useCallback } from 'react'
 import { useAppStore } from '../../store/appStore'
 
@@ -77,7 +78,7 @@ interface ProviderRowForm {
 }
 
 export function AIConfig() {
-  const { loadAIConfig } = useAppStore()
+  const { loadAIConfig } = useAppStore(useShallow((s) => ({ loadAIConfig: s.loadAIConfig })))
   const [config, setConfig] = useState<AIConfigData | null>(null)
   // Per-provider row forms
   const [rowForms, setRowForms] = useState<Record<string, ProviderRowForm>>({})

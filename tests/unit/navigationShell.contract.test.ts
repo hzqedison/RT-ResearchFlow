@@ -7,15 +7,15 @@ function source(path: string): string {
 
 describe('showcase navigation shell contracts', () => {
   it('defaults to a persisted expanded sidebar and shares secondary navigation between both modes', () => {
-    const app = source('src/App.tsx')
+    const rail = source('src/components/AppWindow/NavigationRail.tsx')
 
-    expect(app).toContain("const NAVIGATION_EXPANDED_STORAGE_KEY = 'trade-watch:navigation:v1:expanded'")
-    expect(app).toContain("localStorage.getItem(NAVIGATION_EXPANDED_STORAGE_KEY) !== '0'")
-    expect(app).toContain('data-expanded={navigationExpanded')
-    expect(app).toContain('secondaryNavItemsByTab')
-    expect(app).toContain('role="group"')
-    expect(app).toContain('role="menu"')
-    expect(app).toContain('min-h-11')
+    expect(rail).toContain("export const NAVIGATION_EXPANDED_STORAGE_KEY = 'trade-watch:navigation:v1:expanded'")
+    expect(rail).toContain("localStorage.getItem(NAVIGATION_EXPANDED_STORAGE_KEY) !== '0'")
+    expect(rail).toContain('data-expanded={navigationExpanded')
+    expect(rail).toContain('secondaryNavItemsByTab')
+    expect(rail).toContain('role="group"')
+    expect(rail).toContain('role="menu"')
+    expect(rail).toContain('min-h-11')
   })
 
   it('keeps the fixed window contract aligned with the custom title bar', () => {

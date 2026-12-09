@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import type { EChartsOption } from 'echarts'
-import ReactECharts from 'echarts-for-react'
+import ReactECharts from '../shared/LeanECharts'
 import { useAppStore } from '../../store/appStore'
 import {
   buildBusinessExposureMatrix,

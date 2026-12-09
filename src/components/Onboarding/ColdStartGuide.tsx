@@ -95,18 +95,18 @@ export function ColdStartGuide({ snapshot, loading = false, flow, onRefresh, onO
   }[initialization.status]
 
   return (
-    <section data-testid="cold-start-guide" className="fixed bottom-4 right-4 z-[80] flex max-h-[calc(100vh-2rem)] w-[min(440px,calc(100vw-2rem))] flex-col rounded-lg border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
-      <div className="shrink-0 flex items-start gap-3 border-b border-gray-200 px-4 py-3 dark:border-gray-700">
-        <div className="flex h-9 w-9 items-center justify-center rounded bg-blue-600 text-sm font-semibold text-white">启</div>
+    <section data-testid="cold-start-guide" className="fixed bottom-4 right-4 z-[80] flex max-h-[calc(100vh-var(--app-titlebar-height)-1.5rem)] w-[min(440px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[var(--g-border)] bg-[var(--g-surface)] text-[var(--g-text-primary)] shadow-g-3">
+      <div className="flex shrink-0 items-start gap-3 border-b border-[var(--g-border-subtle)] px-5 py-3.5">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--g-primary)] text-sm font-semibold text-[var(--g-on-primary)]">启</div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">首次启动引导</h2>
-            <span className="rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[11px] text-blue-700 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300">{model.progressPct}%</span>
-            <span data-testid="initialization-status" className="rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[11px] text-gray-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">{statusText}</span>
+            <h2 className="text-sm font-medium text-[var(--g-text-primary)]">首次启动引导</h2>
+            <span className="rounded-full bg-[var(--g-surface-tint)] px-2 py-0.5 text-[11px] font-medium text-[var(--g-primary-tonal-text)] tabular-nums">{model.progressPct}%</span>
+            <span data-testid="initialization-status" className="rounded-full bg-[var(--g-surface-container)] px-2 py-0.5 text-[11px] text-[var(--g-text-secondary)]">{statusText}</span>
           </div>
-          <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{initialization.description}</p>
+          <p className="mt-0.5 text-xs text-[var(--g-text-secondary)]">{initialization.description}</p>
         </div>
-        <button type="button" onClick={onClose} className="h-7 w-7 rounded text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-100" aria-label="关闭引导">×</button>
+        <button type="button" onClick={onClose} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-[var(--g-text-secondary)] hover:bg-[var(--g-surface-container)] hover:text-[var(--g-text-primary)]" aria-label="关闭引导">×</button>
       </div>
 
       <div className="min-h-0 space-y-3 overflow-y-auto p-4">
