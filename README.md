@@ -5,7 +5,7 @@
 <p><strong>本地优先的 A 股一体化投研、策略验证与本人确认交易工作台</strong></p>
 
 <p>
-  <a href="https://github.com/hzqedison/RT-ResearchFlow/releases/tag/v1.23.0"><img src="https://img.shields.io/badge/Release-v1.23.0-1A73E8?style=flat-square" alt="Release v1.23.0" /></a>
+  <a href="https://github.com/hzqedison/RT-ResearchFlow/releases/tag/v1.24.0"><img src="https://img.shields.io/badge/Release-v1.24.0-1A73E8?style=flat-square" alt="Release v1.24.0" /></a>
   <img src="https://img.shields.io/badge/Design-Google%20Material%203-1A73E8?style=flat-square" alt="Material Design 3" />
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20(Apple%20Silicon%20%26%20Intel)-34A853?style=flat-square" alt="Windows and macOS" />
   <img src="https://img.shields.io/badge/Cold%20Start-1.24s%20(-67.9%25)-EA4335?style=flat-square" alt="Cold Start 1.24s" />
