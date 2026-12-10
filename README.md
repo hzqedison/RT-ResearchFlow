@@ -137,17 +137,57 @@ flowchart TB
 ## 📦 下载与安装
 
 <!-- CURRENT-RELEASE-START -->
-### 当前已发布三端安装包：v1.23.0
+## 当前正式版本：1.24
 
-Windows 与 Mac 同属一款完整投研产品，按系统架构直接下载安装，无需配置开发环境：
+同一产品，按系统和芯片选择安装包；无需再解压源码压缩包。
 
-| 平台与架构 | 安装包下载 | 说明 |
-| :--- | :--- | :--- |
-| **Windows x64** | [RT-ResearchFlow-Setup-1.23.0-x64.exe](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.23.0/RT-ResearchFlow-Setup-1.23.0-x64.exe) | 支持安装到非系统盘，升级自动保留原有数据与配置 |
-| **macOS Apple Silicon (M 系列)** | [RT-ResearchFlow-macOS-1.23.0-arm64.dmg](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.23.0/RT-ResearchFlow-macOS-1.23.0-arm64.dmg) | 独立应用目录管理，首次使用可选扩展自动准备专用 Python |
-| **macOS Intel (x64)** | [RT-ResearchFlow-macOS-1.23.0-x64.dmg](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.23.0/RT-ResearchFlow-macOS-1.23.0-x64.dmg) | 与 Apple 芯片版保持同一功能基线 |
+- [Windows x64 安装包](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.24.0/RT-ResearchFlow-Setup-1.24.0-x64.exe)
+- [Mac Apple Silicon 安装包](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.24.0/RT-ResearchFlow-macOS-1.24.0-arm64.dmg)
+- [Mac Intel 安装包](https://github.com/hzqedison/RT-ResearchFlow/releases/download/v1.24.0/RT-ResearchFlow-macOS-1.24.0-x64.dmg)
 
-> **说明**：[v1.23.0 正式发布页](https://github.com/hzqedison/RT-ResearchFlow/releases/tag/v1.23.0) 为最新已通过三端原生验收的安装包；本仓库最新代码已进一步合入 **Google Material Design 3 界面体系、前后端模块化重构与 67.9% 冷启动性能加速**，开发者可直接按下方步骤从源码运行最新体验版，下一正式版安装包将随三端打包验收后发布。
+[发布说明与验收范围](https://github.com/hzqedison/RT-ResearchFlow/releases/tag/v1.24.0) · [对应版本源码](https://github.com/hzqedison/RT-ResearchFlow/tree/v1.24.0)
+
+<details>
+<summary>本版本更新与使用限制</summary>
+
+# RT-ResearchFlow 1.24
+
+本版本带来全新的 **Google Material Design 3 界面体系（亮/暗双模式）**、**前后端核心模块化架构重构**，以及**实测冷启动提速 67.9% 与首屏体积暴瘦 79.8%** 的深度性能优化，不改变原有本地数据存储路径、凭证安全边界或本人确认交易规则。
+
+## 更新内容
+
+### 1. Google Material Design 3 全新界面体系
+- 引入统一的设计令牌（`google-theme.css`）与可复用基础 UI 组件，全面替换旧版赛博青色与混合风格。
+- 统一全站亮色与暗色中性炭灰阶（`#131314` / `#1E1F20` / `#282A2C`）及 Google Blue（`#1A73E8` / `#8AB4F8`）品牌主色，消除暗色模式下的双色温撕裂。
+- 重绘应用徽标与 Material Rounded 线性导航图标，升级 56px 动态标题栏、展开/收起双态胶囊导航、配置中心抽屉、消息中心抽屉、资讯筛选卡片与今日看板胶囊筛选器。
+- 修复首次启动引导浮层遮挡右上角窗口按钮、收起侧栏横向滚动条与展开态资讯评级按钮换行等细节。
+
+### 2. 运行时性能与包体积深度优化
+- **首屏按需瘦身**：将非首屏抽屉、弹窗、配置面板、资讯工作台与 Mermaid/产业链图谱改为 `React.lazy()` 按需加载，首屏入口 JS 由 `2,295 KB` 降至 `460 KB`（**-79.8%**），Windows 实机冷启动至今日看板可交互由 `3,850 ms` 缩短至 `1,237 ms`（**-67.9%**）。
+- **短线策略按需分包**：将 `ShortTermStrategy` 内 9 个子工作台拆分为独立懒加载 chunk（56~205 KB），消除首次切换整包解析卡顿。
+- **图表引擎按需加载**：封装 `LeanECharts` 改用 `echarts/core` 按需注册图表组件，ECharts chunk 由 `2,670 KB` 降至 `1,584 KB`（**-40.7%**），渲染进程 Total JS Heap 下降 **30.5%**。
+- **消除全局无效重渲染**：全面清理 15 处无 selector 的 Zustand 全量订阅，改用 `useShallow` 精准订阅。
+
+### 3. 前后端模块化架构重构（100% 向后兼容）
+- **数据库迁移模块化**：将 4,703 行 `db.ts` 中的 137 个 SQLite 迁移拆分为 4 个版本演进段与统一执行器，入口瘦身至 59 行。
+- **Preload 安全桥领域化**：将 4,210 行 `preload/index.ts` 拆分为 `types.ts` 与 5 大业务域 API 模块，入口瘦身至 15 行，`window.api` 契约完全保持兼容。
+- **状态与主进程治理**：将 1,285 行 `appStore.ts` 拆分为 5 个领域 Slice；抽离 `bootstrap/ipcRegistry.ts`（37 组 IPC 域注册）与 `bootstrap/lifecycleRegistry.ts`（统一后台任务优雅停机排空）。
+
+## 使用与升级说明
+
+1. Windows 与 Mac 同属一款完整投研产品，直接下载对应系统架构安装包覆盖升级，原有数据库、偏好与加密凭证自动保留。
+2. 免费公开源（腾讯、东财、新浪日线、免 Key 日历与免费涨停池策略模板）开箱即可体验；需要专业接口时在「配置中心 → 数据源 → Tushare Key 绑定与验证」按需绑定。
+3. 可在「配置中心 → 外观」一键切换 Material Light 亮色与 Material Dark 暗色主题。
+
+## 交付与验收边界
+
+- 内部版本为 `1.24.0`，Windows x64、macOS Apple Silicon (`arm64`) 与 macOS Intel (`x64`) 安装包均由 GitHub Actions 原生构建并完成实际安装、启动、PDF/SQLite、凭证/账本/回测持久化、按需扩展及正常退出验收。
+- Windows 安装包额外完成默认非系统盘安装、同目录升级保留数据、静默卸载保留数据与共享 Python 未变检查；发布流程直接复用同一批通过校验的二进制字节，不重新编译。
+- 隔离验收使用合成夹具与本地受控环境，不代表真实 Tushare 付费权限、i问财 Cookie、Apple 公证或券商实盘成交已验证。历史版本安装包保持公开且不被覆盖。
+
+</details>
+
+以下旧版本说明保留为历史记录；当前下载以上方正式版本为准。开发候选不作为正式发布。
 <!-- CURRENT-RELEASE-END -->
 
 ---
