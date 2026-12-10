@@ -49,7 +49,7 @@ jobs:
           jq -e --arg sha "$MAC_COMMIT" '.head_sha == $sha and .conclusion == "success"' "run-$MAC_RUN.json"
           jq -e --arg sha "$WINDOWS_COMMIT" '.head_sha == $sha and .conclusion == "success"' "run-$WINDOWS_RUN.json"
           jq -e --arg sha "$WINDOWS_COMMIT" '.conclusion == "success" and .head_sha == $sha' "run-$LIFECYCLE_RUN.json"
-          jq -e '[.jobs[] | select(.name == "package (macos-15, arm64)" or .name == "package (macos-15-intel, x64)")] | length == 2 and all(.conclusion == "success")' "jobs-$MAC_RUN.json"
+          jq -e '[.jobs[] | select(.name == "package (macos-26, arm64)" or .name == "package (macos-15, arm64)" or .name == "package (macos-15-intel, x64)")] | length == 2 and all(.conclusion == "success")' "jobs-$MAC_RUN.json"
           jq -e '[.jobs[] | select(.name == "windows")] | length == 1 and all(.conclusion == "success")' "jobs-$WINDOWS_RUN.json"
           jq -e '[.jobs[] | select(.name == "installer_lifecycle")] | length == 1 and all(.conclusion == "success")' "jobs-$LIFECYCLE_RUN.json"
           test "$MAC_COMMIT" = "$WINDOWS_COMMIT"

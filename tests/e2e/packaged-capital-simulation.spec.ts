@@ -2,6 +2,7 @@ import { expect, test, _electron as electron, type ElectronApplication } from '@
 import { mkdirSync, mkdtempSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { observePackagedProcess, waitForPackagedRuntime } from './packagedRuntimeObservation'
 test('packaged capital simulation uses the real database, shared wallet and restart-persistent report', async () => {
   test.setTimeout(120000)
   const executable = process.env.RT_PACKAGED_EXE, root = process.env.RT_PACKAGED_TEST_ROOT
@@ -11,13 +12,14 @@ test('packaged capital simulation uses the real database, shared wallet and rest
   mkdirSync(root, { recursive: true }); const profile = mkdtempSync(join(root, 'capital-')), key = `isolated-capital-${randomUUID().slice(0, 8)}`
   const { ELECTRON_RUN_AS_NODE: _node, ELECTRON_RENDERER_URL: _url, NODE_PATH: _path, NODE_OPTIONS: _options, ...env } = process.env
   let app: ElectronApplication | undefined
+  let reportProcess: (() => void) | undefined
   const errors: string[] = []
   async function launch() {
     app = await electron.launch({ executablePath: executable!, args: [`--user-data-dir=${profile}`], env })
+    reportProcess = observePackagedProcess(app)
     const page = await app.firstWindow(); page.on('pageerror', e => errors.push(e.message))
     await expect(page.getByTestId('nav-tab-feed')).toBeVisible({ timeout: 30000 })
-    expect(await app.evaluate(({ app }) => app.isPackaged)).toBe(true)
-    expect(await app.evaluate(({ app }) => app.getVersion())).toBe(process.env.RT_PACKAGED_VERSION)
+    await waitForPackagedRuntime(app, process.env.RT_PACKAGED_VERSION!)
     return page
   }
   async function open() {
@@ -100,5 +102,6 @@ test('packaged capital simulation uses the real database, shared wallet and rest
     await expect(restarted.getByTestId('rolling-validation-report')).toContainText(studyId)
     await expect(restarted.getByTestId('rolling-validation-report')).toContainText('窗口执行完成')
     expect(errors).toEqual([]); await quit()
-  } finally { if (app) await app.close() }
+  } catch (error) { reportProcess?.(); throw error }
+  finally { if (app) await app.close() }
 })

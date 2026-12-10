@@ -2,6 +2,7 @@ import { expect, test, _electron as electron, type ElectronApplication } from '@
 import { mkdirSync, mkdtempSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { observePackagedProcess, waitForPackagedRuntime } from './packagedRuntimeObservation'
 
 test('real packaged ledger records confirmed fills, reverses explicitly and survives restart', async () => {
   test.setTimeout(120_000)
@@ -15,12 +16,13 @@ test('real packaged ledger records confirmed fills, reverses explicitly and surv
   const alias = `隔离验收-${randomUUID().slice(0, 8)}`
   const errors: string[] = []
   let app: ElectronApplication | undefined
+  let reportProcess: (() => void) | undefined
   async function launch() {
     app = await electron.launch({ executablePath: executable!, args: [`--user-data-dir=${profile}`], env: environment })
+    reportProcess = observePackagedProcess(app)
     const page = await app.firstWindow()
     page.on('pageerror', error => errors.push(error.message))
-    expect(await app.evaluate(({ app }) => app.isPackaged)).toBe(true)
-    expect(await app.evaluate(({ app }) => app.getVersion())).toBe(process.env.RT_PACKAGED_VERSION)
+    await waitForPackagedRuntime(app, process.env.RT_PACKAGED_VERSION!)
     await expect(async () => {
       const guide = page.getByTestId('cold-start-guide')
       if (await guide.isVisible()) await guide.getByLabel('关闭引导').click({ timeout: 2000 })
@@ -89,5 +91,6 @@ test('real packaged ledger records confirmed fills, reverses explicitly and surv
     await expect(panel).toContainText('券商可用资金、可卖数量及实时市值均未接入')
     expect(errors).toEqual([])
     await quit()
-  } finally { if (app) await app.close() }
+  } catch (error) { reportProcess?.(); throw error }
+  finally { if (app) await app.close() }
 })
