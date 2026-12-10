@@ -38,7 +38,7 @@ describe('current public concept actual wiring', () => {
     expect(getDb).not.toHaveBeenCalled()
   })
   it('actual preload method invokes only the restricted channel with a stock code payload', async () => {
-    const preload = source('electron/preload/index.ts')
+    const preload = source('electron/preload/modules/strategyTradingApi.ts')
     let method: ts.Expression | undefined
     const visitPreload = (node: ts.Node) => {
       if (ts.isPropertyAssignment(node) && node.name.getText(preload) === 'lookupCurrentPublicConcepts') method = node.initializer
